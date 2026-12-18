@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ef">
+  <meta name="description" content="Explore crops suited to your soil and compare their typical growing temperature and humidity ranges.">
+  <title>Fieldnote — Soil & crop guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Fieldnote home">
+        <span class="brand-mark" aria-hidden="true">f</span>
+        <span>fieldnote<span class="brand-period">.</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> YOUR POCKET GROWING GUIDE</span>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow">GROW WITH WHAT YOU'VE GOT</p>
+          <h1 id="page-title">Good things<br>grow <em>from the ground up.</em></h1>
+          <p class="intro-description">Tell us what your soil is like. We’ll find crops that feel at home in it, along with the climate they need to thrive.</p>
+        </div>
+        <div class="sun-art" aria-hidden="true"><span class="sun"></span><span class="hill hill-back"></span><span class="hill hill-front"></span><span class="sprout">✳</span></div>
+      </section>
+
+      <section class="search-panel" aria-labelledby="soil-label">
+        <label id="soil-label" for="soil-input">What kind of soil are you working with?</label>
+        <p class="field-hint">Try a soil name like loamy, sandy, or clay.</p>
+        <form id="soil-form" class="search-row">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="soil-input" name="soil" type="search" placeholder="e.g. Loamy soil" autocomplete="off" aria-describedby="field-hint form-message" list="soil-options">
+          <datalist id="soil-options">
+            <option value="Loamy soil"><option value="Sandy soil"><option value="Clay soil"><option value="Silty soil"><option value="Peaty soil"><option value="Chalky soil"><option value="Black soil"><option value="Red soil"><option value="Alluvial soil"><option value="Laterite soil">
+          </datalist>
+          <button type="submit">Find my crops <span aria-hidden="true">↗</span></button>
+        </form>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        <div class="quick-picks" aria-label="Popular soil types">
+          <span>POPULAR:</span>
+          <button class="soil-chip" type="button" data-soil="loamy">Loamy</button>
+          <button class="soil-chip" type="button" data-soil="sandy">Sandy</button>
+          <button class="soil-chip" type="button" data-soil="clay">Clay</button>
+          <button class="soil-chip" type="button" data-soil="silty">Silty</button>
+        </div>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" aria-label="Soil and crop recommendations" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR FIELD GUIDE</p>
+            <h2>Crops for <span id="soil-name"></span></h2>
+          </div>
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="soil-summary">
+          <div class="soil-symbol" aria-hidden="true">✿</div>
+          <div class="soil-summary-copy"><span class="summary-label">A little about this soil</span><p id="soil-description"></p></div>
+          <div class="soil-ph"><span class="summary-label">Typical pH</span><strong id="soil-ph-value"></strong></div>
+        </div>
+        <div class="crop-grid" id="crop-grid"></div>
+        <p class="disclaimer"><span aria-hidden="true">ⓘ</span> These are general growing-condition ranges, not a live weather forecast. Actual needs vary with variety, season, and local climate.</p>
+      </section>
+    </main>
+
+    <footer><span>Made for curious growers <span aria-hidden="true">✳</span></span><span>Good soil is a good place to start.</span></footer>
+  </div>
+</body>
+</html>
